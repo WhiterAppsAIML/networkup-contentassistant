@@ -23,6 +23,9 @@ import { LoggerModule } from './logger/logger.module';
 import { TierRateLimitGuard } from './common/guards/tier-rate-limit.guard';
 import { FirebaseAuthGuard } from './auth/guards/firebase-auth.guard';
 
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { BigIntSerializerInterceptor } from './common/interceptors/bigint-serializer.interceptor';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -68,6 +71,10 @@ import { FirebaseAuthGuard } from './auth/guards/firebase-auth.guard';
       provide: APP_GUARD,
       useClass: TierRateLimitGuard,
     },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: BigIntSerializerInterceptor,
+    },
   ],
 })
-export class AppModule {}
+export class AppModule { }
