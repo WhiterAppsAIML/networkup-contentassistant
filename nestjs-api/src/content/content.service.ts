@@ -133,7 +133,7 @@ export class ContentService {
       data: result.hooks.map(h => ({
         contentId: BigInt(contentId),
         userId,
-        category: h.category,
+        category: h.category.toUpperCase(),
         text: h.text,
       })),
     });
