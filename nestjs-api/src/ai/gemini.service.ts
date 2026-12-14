@@ -44,6 +44,7 @@ export class GeminiService {
           generation_config: {
             max_output_tokens: maxTokens,
             thinking_level: 'low',
+          },
             ...(schema ? {
               response_format: {
                 type: 'text',
@@ -51,7 +52,6 @@ export class GeminiService {
                 schema,
               },
             } : {}),
-          },
         });
 
         const raw = interaction.output_text || '';
