@@ -3,7 +3,7 @@ const { geminiApiKey } = require('../../config/env');
 const logger = require('../../utils/logger');
 
 const client = new GoogleGenAI({ apiKey: geminiApiKey });
-const EMBEDDING_MODEL = 'text-embedding-004';
+const EMBEDDING_MODEL = 'gemini-embedding-001';
 const EMBEDDING_DIMENSIONS = 768;
 
 async function generateEmbedding(text) {
